@@ -1,0 +1,115 @@
+body {
+    background-color: #f8f9fa;
+    font-family: "Segoe UI", sans-serif;
+}
+
+h3 {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Card thống kê */
+.card h6 {
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.card h3 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Tabs */
+.nav-tabs .nav-link {
+    border: none;
+    margin-right: 5px;
+    background: #e9ecef;
+    color: #333;
+    font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+/* Bảng */
+.table th {
+    background-color: #0d6efd;
+    color: #fff;
+    text-align: center;
+}
+
+.table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background: #eef3ff;
+}
+
+/* Form */
+.form-control, .form-select {
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Buttons */
+.btn-success {
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    transform: scale(1.05);
+}
+/* Main Content */
+.main-content {
+  margin-left: 280px;
+  margin-top: 80px;
+  transition: all 0.3s ease;
+  padding: 20px;
+}
+
+/* Khi thu gọn sidebar */
+body.collapsed .sidebar {
+  width: 80px;
+}
+body.collapsed .header {
+  left: 80px;
+  width: calc(100% - 80px);
+}
+body.collapsed .main-content {
+  margin-left: 80px;
+}
+
+/* Ẩn text khi thu gọn */
+body.collapsed .sidebar .nav-link span {
+  display: none;
+}
+body.collapsed .sidebar h4,
+body.collapsed .sidebar small {
+  display: none;
+}
+.sidebar-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+/* Khi sidebar thu gọn */
+body.collapsed .sidebar-logo {
+  width: 40px;
+  height: 40px;
+}

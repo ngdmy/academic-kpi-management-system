@@ -1,0 +1,166 @@
+.sidebar {
+background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+color: white;
+height: 100vh;
+position: fixed;
+width: 280px;
+padding: 0;
+transition: all 0.3s ease;
+z-index: 1000;
+display: flex;
+flex-direction: column;
+top: 0;
+left: 0;
+}
+.sidebar .nav-link {
+color: #bdc3c7;
+padding: 12px 20px;
+margin: 3px 15px;
+border-radius: 8px;
+transition: all 0.3s ease;
+font-weight: 500;
+}
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+color: white;
+background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+transform: translateX(5px);
+}
+.sidebar .nav-link i {
+width: 25px;
+text-align: center;
+font-size: 1.1em;
+}
+.sidebar-header {
+  padding: 20px 15px;
+  border-bottom: 1px solid #4a6572;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-logo {
+opacity: 0.9;
+}
+.sidebar-footer {
+border-top: 1px solid #4a6572;
+}
+.toggle-btn {
+position: fixed;
+left: 290px;
+top: 10px;
+background: #2c3e50;
+color: white;
+border: none;
+border-radius: 0 8px 8px 0;
+padding: 12px 8px;
+z-index: 1001;
+transition: all 0.3s ease;
+cursor: pointer;
+box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+.toggle-btn:hover {
+background: #3498db;
+}
+
+/* Trạng thái collapsed */
+.collapsed .sidebar {
+width: 80px;
+}
+.collapsed .sidebar .nav-link span {
+display: none;
+}
+.collapsed .sidebar .sidebar-header h4,
+.collapsed .sidebar .sidebar-header small,
+.collapsed .sidebar .sidebar-footer {
+display: none;
+}
+.collapsed .header {
+left: 80px;
+}
+.collapsed .dashboard-container {
+margin-left: 80px;
+}
+.collapsed .toggle-btn {
+left: 90px;
+}
+.collapsed .sidebar .nav-link {
+text-align: center;
+padding: 12px 5px;
+margin: 3px 8px;
+}
+.collapsed .sidebar .nav-link i {
+margin-right: 0;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+.sidebar {
+    width: 80px;
+    transform: translateX(-100%);
+}
+.sidebar.mobile-open {
+    transform: translateX(0);
+}
+.sidebar .nav-link span {
+    display: none;
+}
+.sidebar .sidebar-header h4,
+.sidebar .sidebar-header small,
+.sidebar .sidebar-footer {
+    display: none;
+}
+.header {
+    left: 0;
+}
+.dashboard-container {
+    margin-left: 0;
+}
+.toggle-btn {
+    display: none;
+}
+#mobileMenuToggle {
+    display: block !important;
+}
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar::-webkit-scrollbar {
+width: 6px;
+}
+.sidebar::-webkit-scrollbar-track {
+background: #34495e;
+}
+.sidebar::-webkit-scrollbar-thumb {
+background: #3498db;
+border-radius: 3px;
+}
+/* Logo chính */
+.sidebar-logo img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 8px auto; /* Căn giữa và cách chữ KPI SYSTEM 8px */
+  transition: all 0.3s ease;
+  border-radius: 10px;
+}
+
+/* Khi thu gọn sidebar */
+body.collapsed .sidebar-logo img {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 0;
+}
+
+/* Tiêu đề KPI SYSTEM và vai trò */
+.sidebar-header h4 {
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.sidebar-header small {
+  text-align: center;
+  color: #bdc3c7;
+}

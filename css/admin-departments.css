@@ -1,0 +1,205 @@
+/* Thiết lập font và box-sizing cơ bản */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f9fc; 
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+/* Tiêu đề trang */
+h3.text-primary {
+    color: #007bff !important; /* Đảm bảo màu xanh chính */
+    font-weight: 600;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+/* Thẻ thống kê (Info Cards) */
+.card-body h6 {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.card-body h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.card.shadow-sm {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border-radius: 8px;
+    border: none;
+}
+
+.card.shadow-sm:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+    background-color: #ffffff;
+    padding: 0 15px;
+    border-radius: 8px 8px 0 0;
+}
+
+.nav-link {
+    color: #6c757d;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    margin-right: 5px;
+    padding: 10px 20px;
+    transition: all 0.3s;
+}
+
+.nav-link.active {
+    color: #007bff;
+    background-color: #f7f9fc;
+    border-bottom: 3px solid #007bff;
+    font-weight: 600;
+}
+
+.nav-link:hover:not(.active) {
+    color: #007bff;
+    background-color: #e9ecef;
+}
+
+/* Tab Content */
+.tab-content {
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #dee2e6;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Form Sections */
+.card-header {
+    background-color: #007bff !important; /* Màu tiêu đề thống nhất */
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+.card-header.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+/* Table Style */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #e9ecef;
+    color: #495057;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    box-shadow: none !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25) !important;
+}
+
+/* Custom button styles for better appearance */
+.btn {
+    font-weight: 500;
+    border-radius: 4px;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    transition: background-color 0.3s;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+/* Thêm khoảng cách cho các input trong form */
+#formKhoa label, #formBomon label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    display: block;
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments (optional but recommended) */
+@media (max-width: 768px) {
+    .col-md-4, .col-md-3, .col-md-1 {   
+        margin-bottom: 15px;
+    }
+    .col-md-1.d-flex.align-items-end {
+        align-items: flex-start !important;
+    }
+    .nav-tabs {
+        padding: 0;
+        border-radius: 0;
+    }
+    .tab-content {
+        padding: 15px;
+    }
+}
+/* Main Content */
+.main-content {
+  margin-left: 280px;
+  margin-top: 80px;
+  transition: all 0.3s ease;
+  padding: 20px;
+}
+
+/* Khi thu gọn sidebar */
+body.collapsed .sidebar {
+  width: 80px;
+}
+body.collapsed .header {
+  left: 80px;
+  width: calc(100% - 80px);
+}
+body.collapsed .main-content {
+  margin-left: 80px;
+}
+
+/* Ẩn text khi thu gọn */
+body.collapsed .sidebar .nav-link span {
+  display: none;
+}
+body.collapsed .sidebar h4,
+body.collapsed .sidebar small {
+  display: none;
+}
+.sidebar-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+/* Khi sidebar thu gọn */
+body.collapsed .sidebar-logo {
+  width: 40px;
+  height: 40px;
+}

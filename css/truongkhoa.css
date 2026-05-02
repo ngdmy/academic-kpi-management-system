@@ -1,0 +1,438 @@
+/* =========================================
+   GLOBAL
+========================================= */
+body {
+    background: #f0f2f5;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #495057;
+    transition: background 0.3s ease;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+.sidebar {
+    width: 280px;
+    background: #2c3e50;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    color: #ecf0f1;
+    padding-top: 20px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    z-index: 1000;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+/* Sidebar text hidden when collapsed */
+body.collapsed .sidebar {
+    width: 80px;
+}
+
+body.collapsed .sidebar-logo {
+    width: 40px;
+    height: 40px;
+}
+
+body.collapsed .sidebar h4,
+body.collapsed .sidebar .sidebar-title,
+body.collapsed .sidebar .sidebar-subtitle,
+body.collapsed .sidebar .nav-link span {
+    display: none;
+}
+
+/* Sidebar Menu */
+.sidebar .nav-link {
+    color: #aeb6bf;
+    padding: 12px 20px;
+    margin: 4px 15px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar .nav-link i {
+    width: 24px;
+    text-align: center;
+    font-size: 1.1rem;
+    margin-right: 10px;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.sidebar .nav-link.active {
+    background: #3498db;
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.2);
+}
+
+/* Footer */
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px;
+    font-size: 12px;
+    opacity: 0.6;
+    text-align: center;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+.header {
+    background: #3498db;
+    height: 64px;
+    position: fixed;
+    top: 0;
+    left: 280px;
+    right: 0;
+    width: calc(100% - 280px);
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+body.collapsed .header {
+    left: 80px;
+    width: calc(100% - 80px);
+}
+
+/* Toggle button */
+.toggle-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.toggle-btn:hover {
+    background: #99c5f0;
+}
+
+/* Avatar */
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #db3434;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.user-info .user-name {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-info .user-role {
+    color: #777;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+.main-content {
+    margin-left: 280px;
+    margin-top: 64px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    min-height: calc(100vh - 64px);
+}
+
+body.collapsed .main-content {
+    margin-left: 80px;
+}
+
+/* =========================================
+   DASHBOARD CARDS (SCIENTIFIC / PROFESSIONAL)
+========================================= */
+.dashboard-card {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    padding: 24px;
+    transition: all 0.2s ease-in-out;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #e9ecef;
+    /* Default border top color */
+    transition: height 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-color: transparent;
+}
+
+.dashboard-card:hover::before {
+    height: 4px;
+    /* Keep height or expand slightly if desired */
+}
+
+/* Card variants specific colors */
+.card-primary::before {
+    background: #3498db;
+}
+
+.card-success::before {
+    background: #2ecc71;
+}
+
+.card-info::before {
+    background: #17a2b8;
+}
+
+.card-warning::before {
+    background: #f39c12;
+}
+
+.card-danger::before {
+    background: #e74c3c;
+}
+
+.card-secondary::before {
+    background: #95a5a6;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    transition: all 0.2s;
+}
+
+.card-primary .card-icon {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+}
+
+.card-success .card-icon {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+}
+
+.card-info .card-icon {
+    background: rgba(23, 162, 184, 0.1);
+    color: #17a2b8;
+}
+
+.card-warning .card-icon {
+    background: rgba(243, 156, 18, 0.1);
+    color: #f39c12;
+}
+
+.card-danger .card-icon {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+}
+
+.card-secondary .card-icon {
+    background: rgba(149, 165, 166, 0.1);
+    color: #95a5a6;
+}
+
+.dashboard-card:hover .card-icon {
+    transform: scale(1.1);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: #7f8c8d;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.card-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: #3498db;
+    display: inline-flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover .card-link {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.card-link i {
+    margin-left: 5px;
+    font-size: 10px;
+}
+
+/* =========================================
+   NOTIFICATIONS WIDGET
+========================================= */
+.notification-widget {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+}
+
+.notification-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+}
+
+.notification-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.notification-list .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f8f9fa;
+    padding: 15px 20px;
+    transition: background 0.2s;
+}
+
+.notification-list .list-group-item:last-child {
+    border-bottom: none;
+}
+
+.notification-list .list-group-item:hover {
+    background: #f8f9fa;
+}
+
+.notif-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.notif-icon.info {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+}
+
+.notif-icon.success {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+}
+
+.notif-icon.warning {
+    background: rgba(243, 156, 18, 0.1);
+    color: #f39c12;
+}
+
+.notif-content strong {
+    font-size: 14px;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.notif-content p {
+    font-size: 13px;
+    color: #6c757d;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.notif-time {
+    font-size: 11px;
+    color: #adb5bd;
+    margin-left: auto;
+    white-space: nowrap;
+    padding-left: 10px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .header {
+        left: 0;
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+}

@@ -1,0 +1,16 @@
+/vendor/
+/node_modules/
+
+/uploads/
+/*.sql
+
+*.log
+email_logs.txt
+
+.env
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/ 
